@@ -54,4 +54,47 @@ plt.xlabel("Họ tên sinh viên")
 plt.ylabel("Điểm tổng kết")
 plt.ylim(0,10)
 plt.xticks(rotation=45)
-plt.show()
+#6. Tạo Web App bằng Streamlit
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+# Xếp loại sinh viên
+def xep_loai(dtk):
+    if dtk >= 8.5:
+        return "Giỏi"
+    elif dtk >= 7:
+        return "Khá"
+    elif dtk >= 5:
+        return "Trung bình"
+    else:
+        return "Yếu"
+df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
+# Hiển thị bảng điểm
+st.subheader("Bảng điểm sinh viên")
+st.dataframe(df.rename(columns={
+    "Tong_ket": "Tổng kết",
+    "Xep_loai": "Xếp loại"
+}), hide_index=True)
+# Thống kê
+st.subheader("Thống kê điểm")
+st.write("Điểm trung bình lớp:", dtb)
+st.write("Sinh viên cao điểm nhất:",
+         sv_cao_nhat["Họ tên"], "-",
+         sv_cao_nhat["Tong_ket"])
+st.write("Sinh viên thấp điểm nhất:",
+         sv_thap_nhat["Họ tên"], "-",
+         sv_thap_nhat["Tong_ket"])
+st.write("Số sinh viên đạt:", so_sv_dat)
+# Chọn sinh viên
+st.subheader("Thông tin sinh viên")
+ten = st.selectbox("Chọn sinh viên:", df["Họ tên"])
+sv = df[df["Họ tên"] == ten].iloc[0]
+st.write("Điểm chuyên cần:", sv["Chuyên cần"])
+st.write("Điểm giữa kỳ:", sv["Giữa kỳ"])
+st.write("Điểm cuối kỳ:", sv["Cuối kỳ"])
+st.write("Điểm tổng kết:", sv["Tong_ket"])
+st.write("Xếp loại:", sv["Xep_loai"])
+# Hiển thị biểu đồ
+st.subheader("Biểu đồ điểm tổng kết")
+st.pyplot(plt.gcf())
+plt.close()
+# Thông tin người thực hiện
+st.caption("Võ Hoàng Hiếu My - MSSV: 082308005703")
