@@ -55,6 +55,7 @@ plt.ylabel("Điểm tổng kết")
 plt.ylim(0,10)
 plt.xticks(rotation=45)
 #6. Tạo Web App bằng Streamlit
+import streamlit as st
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 # Xếp loại sinh viên
 def xep_loai(dtk):
